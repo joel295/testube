@@ -52,6 +52,23 @@ export const DEFAULT_SOURCES: Map<string, Source> = new Map([
     }
   ],
   [
+    'appletv',
+    {
+      name: 'Apple TV+',
+      category: CategoryType.Streaming,
+      url: 'https://tv.apple.com/au',
+      colors: {
+        dark: '#121212',
+        light: '#121212'
+      },
+      logos: {
+        dark: 'https://www.apple.com/tv-pr/about-assets/images/logo/Apple_TV_Plus_logo_About.png.large.png',
+        light: 'https://www.apple.com/tv-pr/about-assets/images/logo/Apple_TV_Plus_logo_About.png.large.png'
+      },
+      visible: true
+    }
+  ],
+  [
     'abciview',
     {
       name: 'ABC iView',
