@@ -6,7 +6,6 @@ import {
 import {
   VERSION
 } from '../../../environments/version';
-import * as Sentry from '@sentry/angular';
 import { MatButtonModule } from '@angular/material/button';
 import { RouterLink } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
@@ -61,12 +60,4 @@ export class DebugComponent implements OnInit {
     if (width) return document.documentElement.clientWidth.toString();
     return document.documentElement.clientHeight.toString();
   }
-
-  // reportDetectionIssue() {
-  //   Sentry.captureException(new Error("Failed to Identify Tesla UserAgent"), {
-  //     extra: {
-  //       'userAgent': this.userAgent
-  //     }
-  //   })
-  // }
 }

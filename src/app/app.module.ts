@@ -1,5 +1,5 @@
 import { BrowserModule } from '@angular/platform-browser';
-import { APP_INITIALIZER, ErrorHandler, NgModule } from '@angular/core';
+import { NgModule } from '@angular/core';
 
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
@@ -28,10 +28,6 @@ import { MatDialogModule } from '@angular/material/dialog';
 import { MatListModule } from '@angular/material/list';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatRadioModule } from '@angular/material/radio';
-
-
-import { TraceService, createErrorHandler } from "@sentry/angular";
-import { Router } from '@angular/router';
 
 @NgModule({
     declarations: [AppComponent],
@@ -63,23 +59,6 @@ import { Router } from '@angular/router';
     ],
     providers: [
         SourceManagerService,
-        {
-            provide: ErrorHandler,
-            useValue: createErrorHandler({
-                showDialog: false,
-                logErrors: true,
-            }),
-        },
-        {
-            provide: TraceService,
-            deps: [Router],
-        },
-        {
-            provide: APP_INITIALIZER,
-            useFactory: () => () => { },
-            deps: [TraceService],
-            multi: true,
-        },
     ],
     bootstrap: [AppComponent]
 })
